@@ -20,6 +20,28 @@
       }
 
       * { box-sizing: border-box; }
+      .app-shell { display: grid; min-height: 100vh; grid-template-columns: 252px minmax(0, 1fr); }
+      .sidebar { position: sticky; top: 0; display: flex; height: 100vh; flex-direction: column; padding: 23px 15px; border-inline-start: 1px solid #ffffff12; background: #0c1422f5; }
+      .sidebar-brand { display: flex; align-items: center; gap: 11px; padding: 3px 8px 26px; border-bottom: 1px solid #ffffff12; }
+      .sidebar-logo { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border: 1px solid #38bdf84d; border-radius: 13px; background: linear-gradient(145deg, #0e7490, #3730a3); color: #e0faff; font: 800 17px ui-monospace, monospace; box-shadow: 0 8px 25px #0284c733; }
+      .sidebar-brand strong { display: block; color: #f0f6ff; font-size: 14px; }
+      .sidebar-brand small { display: block; margin-top: 4px; color: #71819b; font-size: 8px; letter-spacing: .12em; direction: ltr; text-align: right; }
+      .sidebar-label { margin: 24px 10px 9px; color: #697994; font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+      .sidebar-nav { display: grid; gap: 5px; }
+      .nav-link { display: flex; min-height: 43px; align-items: center; gap: 11px; padding: 0 12px; border: 1px solid transparent; border-radius: 11px; color: #a7b5ca; font-size: 12px; text-decoration: none; transition: .15s ease; }
+      .nav-link span { display: grid; width: 21px; place-items: center; color: #7d8ca6; font-size: 15px; }
+      .nav-link:hover, .nav-link.active { border-color: #60a5fa20; background: linear-gradient(90deg, #2563eb20, #0e749018); color: #eaf6ff; }
+      .nav-link.active span { color: #67e8f9; }
+      .sidebar-bottom { margin-top: auto; padding: 14px 12px; border: 1px solid #ffffff12; border-radius: 13px; background: #ffffff05; }
+      .sidebar-bottom small { color: #8797af; font-size: 10px; }
+      .sidebar-bottom strong { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: #f3c979; font-size: 11px; }
+      .sidebar-bottom strong::before { width: 7px; height: 7px; border-radius: 50%; background: #fbbf24; content: ""; }
+      .workspace { min-width: 0; }
+      .topbar { position: sticky; top: 0; z-index: 10; display: flex; min-height: 66px; align-items: center; justify-content: space-between; gap: 14px; padding: 0 clamp(16px, 3vw, 36px); border-bottom: 1px solid #ffffff10; background: #080d19dd; backdrop-filter: blur(18px); }
+      .topbar-title { color: #edf2ff; font-size: 12px; font-weight: 700; }
+      .topbar-title small { margin-inline-start: 8px; color: #74839b; font-weight: 400; }
+      .topbar-badge { display: flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid #38bdf828; border-radius: 999px; background: #0e749015; color: #9cecff; font-size: 10px; }
+      .topbar-badge span { width: 6px; height: 6px; border-radius: 50%; background: #67e8f9; box-shadow: 0 0 9px #67e8f9; }
       body {
         margin: 0;
         min-height: 100vh;
@@ -28,7 +50,7 @@
           radial-gradient(ellipse at 95% 12%, #312e8170 0, transparent 32rem),
           var(--tg-theme-bg-color, #080d19);
       }
-      main { width: min(100% - 32px, 1120px); margin: 0 auto; padding: max(24px, var(--tg-content-safe-area-inset-top, env(safe-area-inset-top))) 0 max(40px, var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
+      main { width: min(100% - 40px, 1160px); margin: 0 auto; padding: 22px 0 max(40px, var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
       header { position: relative; overflow: hidden; margin-bottom: 22px; padding: clamp(22px, 5vw, 44px); border: 1px solid #67e8f926; border-radius: 26px; background: linear-gradient(125deg, #10243af2 0%, #11182cf2 55%, #1b1740e8 100%); box-shadow: 0 26px 90px #02061780; }
       header::after { position: absolute; inset: auto -50px -155px auto; width: 360px; height: 360px; border: 1px solid #67e8f91c; border-radius: 50%; box-shadow: 0 0 0 30px #67e8f908, 0 0 0 60px #67e8f906; content: ""; pointer-events: none; }
       .brandline { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; color: #d7faff; font-size: 13px; font-weight: 700; }
@@ -82,12 +104,36 @@
       .dns-only-note { color: #67e8f9 !important; }
       .tiny-lock { color: #6ee7b7; }
       .hidden { display: none !important; }
-      @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } #output { min-height: 330px; } }
-      @media (max-width: 560px) { main { width: min(100% - 20px, 1120px); } header { padding: 21px 18px; border-radius: 21px; } .hero-grid { grid-template-columns: 1fr; gap: 18px; } .hero-chip { width: fit-content; min-width: 175px; padding: 12px 15px; } .brandline { margin-bottom: 20px; } .dns-card { grid-template-columns: 1fr; gap: 12px; padding: 17px; } .dns-card button { justify-self: start; } .fields { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .live-pill { font-size: 9px; } .features { gap: 7px; } .feature { font-size: 10px; } }
+      @media (max-width: 900px) { .app-shell { grid-template-columns: 205px minmax(0, 1fr); } .sidebar { padding-inline: 10px; } }
+      @media (max-width: 780px) { .app-shell { display: block; } .sidebar { position: static; height: auto; padding: 10px 14px; border-inline-start: 0; border-bottom: 1px solid #ffffff12; } .sidebar-brand { padding: 0 4px 10px; border-bottom: 0; } .sidebar-logo { width: 34px; height: 34px; flex-basis: 34px; } .sidebar-label, .sidebar-bottom { display: none; } .sidebar-nav { display: flex; gap: 6px; overflow-x: auto; padding-top: 5px; } .nav-link { min-height: 36px; flex: 0 0 auto; gap: 6px; padding-inline: 9px; font-size: 10px; } .nav-link span { font-size: 12px; } .topbar { min-height: 54px; } .layout { grid-template-columns: 1fr; } #output { min-height: 330px; } }
+      @media (max-width: 560px) { main { width: min(100% - 20px, 1160px); padding-top: 15px; } .topbar-title small { display: none; } header { padding: 21px 18px; border-radius: 21px; } .hero-grid { grid-template-columns: 1fr; gap: 18px; } .hero-chip { width: fit-content; min-width: 175px; padding: 12px 15px; } .brandline { margin-bottom: 20px; } .dns-card { grid-template-columns: 1fr; gap: 12px; padding: 17px; } .dns-card button { justify-self: start; } .fields { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .live-pill { font-size: 9px; } .features { gap: 7px; } .feature { font-size: 10px; } }
     </style>
   </head>
   <body>
-    <main>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="ناوبری پنل">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo" aria-hidden="true">P</div>
+          <div><strong>Proxy Studio</strong><small>CONFIG CONTROL PANEL</small></div>
+        </div>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav">
+          <a class="nav-link active" href="#overview"><span>◈</span> نمای کلی</a>
+          <a class="nav-link" href="#dns-title"><span>◎</span> DNS کلادفلر</a>
+          <a class="nav-link" href="#form-title"><span>⊕</span> ساخت پروفایل</a>
+          <a class="nav-link" href="#output-title"><span>▤</span> خروجی کانفیگ</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <small>وضعیت اتصال</small>
+          <strong>نود واقعی پیکربندی نشده</strong>
+        </div>
+      </aside>
+      <div class="workspace">
+        <div class="topbar">
+          <div class="topbar-title">پیشخوان <small>/ سازنده پروفایل</small></div>
+          <div class="topbar-badge"><span></span> Cloudflare DNS · فعال در خروجی</div>
+        </div>
+        <main id="overview">
       <header>
         <div class="brandline">
           <span class="brand-icon" aria-hidden="true">✦</span>
@@ -255,7 +301,9 @@
           <p class="hint">فایل را در Mihomo یا کلاینت سازگار با Clash وارد کن. گزینه‌های برخی پروتکل‌ها ممکن است بسته به نسخه کلاینت تفاوت داشته باشند.</p>
         </section>
       </div>
-    </main>
+        </main>
+      </div>
+    </div>
 
     <script>
       const form = document.getElementById('config-form')
@@ -267,6 +315,17 @@
       const outputStatus = document.getElementById('output-status')
       const telegram = window.Telegram?.WebApp
       let generatedFileName = 'mihomo-config'
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          document.querySelectorAll('.nav-link').forEach((item) => {
+            item.classList.remove('active')
+            item.removeAttribute('aria-current')
+          })
+          link.classList.add('active')
+          link.setAttribute('aria-current', 'location')
+        })
+      })
 
       if (telegram) {
         telegram.ready()
