@@ -9,53 +9,131 @@
     <style>
       :root {
         color-scheme: dark;
-        font-family: Tahoma, Arial, sans-serif;
-        background: var(--tg-theme-bg-color, #0b1120);
-        color: var(--tg-theme-text-color, #e5e7eb);
+        font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+        background: var(--tg-theme-bg-color, #080d19);
+        color: var(--tg-theme-text-color, #edf2ff);
+        --panel: var(--tg-theme-secondary-bg-color, #10192a);
+        --line: #ffffff16;
+        --muted: #9baac3;
+        --cyan: #67e8f9;
+        --blue: #4f8cff;
       }
 
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, color-mix(in srgb, var(--tg-theme-button-color, #2563eb) 18%, transparent) 0, var(--tg-theme-bg-color, #0b1120) 58%); }
-      main { width: min(100% - 28px, 980px); margin: 0 auto; padding: max(24px, var(--tg-content-safe-area-inset-top, env(safe-area-inset-top))) 0 max(36px, var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
-      header { margin-bottom: 24px; }
-      h1 { margin: 0 0 10px; font-size: clamp(24px, 5vw, 36px); color: var(--tg-theme-text-color, #fff); }
-      .intro, .notice, .hint { line-height: 1.8; color: #aab4c6; }
-      .notice { margin: 18px 0; padding: 13px 16px; border: 1px solid #854d0e; border-radius: 12px; background: #42200666; color: #fde68a; }
-      .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-      .card { padding: 20px; border: 1px solid var(--tg-theme-hint-color, #263244); border-radius: 16px; background: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #111827) 92%, transparent); box-shadow: 0 18px 50px #0003; }
-      h2 { margin: 0 0 18px; font-size: 19px; color: var(--tg-theme-text-color, #f9fafb); }
-      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 12% 0%, #164e6380 0, transparent 34rem),
+          radial-gradient(ellipse at 95% 12%, #312e8170 0, transparent 32rem),
+          var(--tg-theme-bg-color, #080d19);
+      }
+      main { width: min(100% - 32px, 1120px); margin: 0 auto; padding: max(24px, var(--tg-content-safe-area-inset-top, env(safe-area-inset-top))) 0 max(40px, var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
+      header { position: relative; overflow: hidden; margin-bottom: 22px; padding: clamp(22px, 5vw, 44px); border: 1px solid #67e8f926; border-radius: 26px; background: linear-gradient(125deg, #10243af2 0%, #11182cf2 55%, #1b1740e8 100%); box-shadow: 0 26px 90px #02061780; }
+      header::after { position: absolute; inset: auto -50px -155px auto; width: 360px; height: 360px; border: 1px solid #67e8f91c; border-radius: 50%; box-shadow: 0 0 0 30px #67e8f908, 0 0 0 60px #67e8f906; content: ""; pointer-events: none; }
+      .brandline { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; color: #d7faff; font-size: 13px; font-weight: 700; }
+      .brand-icon { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #67e8f944; border-radius: 13px; background: #67e8f914; color: var(--cyan); font-size: 21px; }
+      .live-pill { margin-inline-start: auto; padding: 7px 11px; border: 1px solid #34d39935; border-radius: 999px; background: #10b98112; color: #6ee7b7; font-size: 11px; }
+      .live-pill::before { display: inline-block; width: 7px; height: 7px; margin-inline-end: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; content: ""; }
+      .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+      .eyebrow { margin-bottom: 9px; color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+      h1 { margin: 0 0 13px; color: #fff; font-size: clamp(27px, 5vw, 46px); line-height: 1.25; }
+      h1 span { color: #7dd3fc; }
+      .intro { max-width: 650px; margin: 0; color: #bdcbe0; font-size: 15px; line-height: 1.9; }
+      .hero-chip { display: grid; min-width: 190px; gap: 7px; padding: 17px 19px; border: 1px solid #7dd3fc2b; border-radius: 18px; background: #02061747; direction: ltr; text-align: left; }
+      .hero-chip small { color: #91a5c5; font-size: 10px; letter-spacing: .13em; }
+      .hero-chip strong { color: #e0fbff; font: 700 20px ui-monospace, monospace; }
+      .hero-chip span { color: #6ee7b7; font-size: 11px; }
+      .features { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 9px; margin-top: 26px; }
+      .feature { padding: 8px 11px; border: 1px solid #ffffff17; border-radius: 999px; background: #ffffff08; color: #d5deed; font-size: 11px; }
+      .feature b { margin-inline-end: 5px; color: #67e8f9; }
+      .notice { margin: 0 0 20px; padding: 14px 17px; border: 1px solid #f59e0b36; border-radius: 15px; background: linear-gradient(100deg, #78350f30, #42200625); color: #f9d991; font-size: 13px; line-height: 1.85; }
+      .notice strong { color: #fde68a; }
+      .dns-card { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; margin-bottom: 20px; padding: 20px 22px; border: 1px solid #67e8f92c; border-radius: 20px; background: linear-gradient(110deg, #0e749022, #1d4ed822 75%, #312e8129); }
+      .dns-card h2 { margin: 0 0 6px; font-size: 16px; }
+      .dns-card p { margin: 0; color: #a9bad2; font-size: 12px; line-height: 1.8; }
+      .dns-addresses { direction: ltr; color: #b9f4ff; font: 12px ui-monospace, monospace; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; align-items: start; }
+      .card { min-width: 0; padding: clamp(17px, 3vw, 24px); border: 1px solid var(--line); border-radius: 21px; background: linear-gradient(145deg, #141e30f2, #0d1524f5); box-shadow: 0 22px 65px #02061759; }
+      .section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+      .section-number { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #60a5fa39; border-radius: 12px; background: #2563eb20; color: #93c5fd; font: 700 13px ui-monospace, monospace; }
+      h2 { margin: 0; color: var(--tg-theme-text-color, #f9fafb); font-size: 17px; }
+      .section-subtitle { margin-top: 4px; color: var(--muted); font-size: 11px; }
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
       .field { display: grid; gap: 7px; min-width: 0; }
       .field.full { grid-column: 1 / -1; }
-      label { font-size: 13px; color: #cbd5e1; }
-      input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--tg-theme-hint-color, #3b475a); border-radius: 9px; background: var(--tg-theme-bg-color, #0b1220); color: var(--tg-theme-text-color, #f8fafc); font: inherit; }
-      input:focus, select:focus { outline: 2px solid #38bdf8; outline-offset: 1px; border-color: transparent; }
+      label { color: #c7d2e3; font-size: 12px; }
+      input, select { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #ffffff1b; border-radius: 11px; background: #080f1c; color: var(--tg-theme-text-color, #f8fafc); font: inherit; transition: border-color .16s, box-shadow .16s; }
+      input:focus, select:focus { outline: none; border-color: #38bdf8aa; box-shadow: 0 0 0 3px #38bdf81c; }
       input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: #38bdf8; }
       .check { display: flex; align-items: center; gap: 9px; min-height: 42px; }
-      .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
-      button { min-height: 42px; padding: 9px 15px; border: 1px solid var(--tg-theme-hint-color, #475569); border-radius: 9px; background: var(--tg-theme-secondary-bg-color, #1e293b); color: var(--tg-theme-text-color, #f8fafc); cursor: pointer; font: inherit; }
-      button.primary { border-color: var(--tg-theme-button-color, #0284c7); background: var(--tg-theme-button-color, #0369a1); color: var(--tg-theme-button-text-color, #fff); }
-      button:hover { filter: brightness(1.16); }
+      .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 19px; }
+      button { min-height: 43px; padding: 10px 15px; border: 1px solid #ffffff21; border-radius: 11px; background: #ffffff0b; color: var(--tg-theme-text-color, #f8fafc); cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; transition: transform .16s, filter .16s, border-color .16s; }
+      button.primary { border-color: #38bdf875; background: linear-gradient(115deg, #0284c7, #2563eb); color: var(--tg-theme-button-text-color, #fff); box-shadow: 0 8px 22px #0284c733; }
+      button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.12); border-color: #7dd3fc77; }
       button:disabled { opacity: .48; cursor: not-allowed; }
-      #output { width: 100%; min-height: 390px; padding: 14px; direction: ltr; text-align: left; resize: vertical; border: 1px solid #334155; border-radius: 10px; background: #080d17; color: #c4f1d0; font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
-      #error { min-height: 22px; margin-top: 9px; color: #fca5a5; font-size: 13px; }
-      .hint { margin: 14px 0 0; font-size: 12px; }
+      .output-tools { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: -5px 0 10px; }
+      .output-tools span { color: #93a4be; font-size: 11px; }
+      .output-tools b { color: #6ee7b7; font-size: 10px; }
+      #output { width: 100%; min-height: 460px; padding: 15px; direction: ltr; text-align: left; resize: vertical; border: 1px solid #ffffff18; border-radius: 13px; background: #070c15; color: #b9f4d0; font: 12px/1.75 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      #error { min-height: 20px; margin-top: 9px; color: #fca5a5; font-size: 12px; }
+      .hint { margin: 14px 0 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+      .output-status { min-height: 22px; margin: 9px 0 0; color: #9baac3; font-size: 11px; line-height: 1.7; }
+      .dns-only-note { color: #67e8f9 !important; }
+      .tiny-lock { color: #6ee7b7; }
       .hidden { display: none !important; }
-      @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
-      @media (max-width: 480px) { main { width: min(100% - 20px, 980px); padding-top: 25px; } .card { padding: 15px; } .fields { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+      @media (max-width: 780px) { .layout { grid-template-columns: 1fr; } #output { min-height: 330px; } }
+      @media (max-width: 560px) { main { width: min(100% - 20px, 1120px); } header { padding: 21px 18px; border-radius: 21px; } .hero-grid { grid-template-columns: 1fr; gap: 18px; } .hero-chip { width: fit-content; min-width: 175px; padding: 12px 15px; } .brandline { margin-bottom: 20px; } .dns-card { grid-template-columns: 1fr; gap: 12px; padding: 17px; } .dns-card button { justify-self: start; } .fields { grid-template-columns: 1fr; } .field.full { grid-column: auto; } .live-pill { font-size: 9px; } .features { gap: 7px; } .feature { font-size: 10px; } }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <h1>سازنده کانفیگ Clash / Mihomo</h1>
-        <p class="intro">مشخصات نود خودتان را وارد کنید، کانفیگ را بسازید و فایل YAML را دانلود کنید.</p>
-        <div class="notice">این ابزار فقط کانفیگ کلاینت می‌سازد و اطلاعات را به سرور ارسال یا ذخیره نمی‌کند. برای اتصال واقعی باید یک نود فعال و مشخصات معتبر داشته باشید؛ GitHub سرور پروکسی اجرا نمی‌کند.</div>
+        <div class="brandline">
+          <span class="brand-icon" aria-hidden="true">✦</span>
+          <span>NEBULA <span style="color:#7d8ca6;font-weight:400">· CONFIG STUDIO</span></span>
+          <span class="live-pill">ساخت مستقیم در مرورگر</span>
+        </div>
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow">MIHOMO · CLASH META · TELEGRAM MINI APP</div>
+            <h1>کانفیگت رو <span>خودت بساز.</span></h1>
+            <p class="intro">پروفایل‌های سبک و مرتب برای Mihomo بساز، DNS امن Cloudflare را خودکار اضافه کن و فایل را مستقیم در کلاینتت وارد کن.</p>
+          </div>
+          <div class="hero-chip" aria-label="Cloudflare DNS">
+            <small>AUTOMATIC DNS · DNS OVER HTTPS</small>
+            <strong>1.1.1.1</strong>
+            <span>Cloudflare · رایگان و عمومی</span>
+          </div>
+        </div>
+        <div class="features">
+          <span class="feature"><b>01</b> ساخت داخل مرورگر</span>
+          <span class="feature"><b>02</b> بدون ذخیره اطلاعات</span>
+          <span class="feature"><b>03</b> خروجی آماده YAML</span>
+          <span class="feature"><b>04</b> پشتیبانی از Telegram Mini App</span>
+        </div>
       </header>
+
+      <div class="notice"><strong>نکته مهم:</strong> DNS رایگان Cloudflare فقط نام دامنه‌ها را resolve می‌کند؛ سرور VPN یا پراکسی نیست و به‌تنهایی اتصال پروکسی نمی‌سازد. برای ترافیک پروکسی، مشخصات یک نود فعال لازم است. این صفحه چیزی به سرور ارسال نمی‌کند.</div>
+
+      <section class="dns-card" aria-labelledby="dns-title">
+        <div>
+          <h2 id="dns-title">شروع سریع · فقط DNS کلادفلر</h2>
+          <p>یک پروفایل آماده با DNS-over-HTTPS کلادفلر بساز. بدون فرم و بدون نود؛ ترافیک از مسیر مستقیم می‌رود و این پروفایل VPN نیست.</p>
+          <p class="dns-addresses">1.1.1.1 · 1.0.0.1 · DNS-over-HTTPS</p>
+        </div>
+        <button id="dns-only" class="primary" type="button">ساخت پروفایل DNS رایگان</button>
+      </section>
 
       <div class="layout">
         <section class="card" aria-labelledby="form-title">
-          <h2 id="form-title">مشخصات نود</h2>
+          <div class="section-head">
+            <span class="section-number">01</span>
+            <div>
+              <h2 id="form-title">ساخت پروفایل نود</h2>
+              <div class="section-subtitle">مشخصات نود فعال خودت را وارد کن</div>
+            </div>
+          </div>
           <form id="config-form">
             <div class="fields">
               <div class="field">
@@ -152,7 +230,7 @@
                 <label for="skip-cert">نادیده‌گرفتن اعتبار گواهی TLS (فقط در صورت نیاز)</label>
               </div>
             </div>
-            <p class="hint">مقادیر را از مدیر نود یا سرور خود بگیرید. این صفحه کانفیگ سرور ایجاد نمی‌کند.</p>
+            <p class="hint"><span class="tiny-lock">●</span> اطلاعات فقط در همین مرورگر پردازش می‌شوند؛ این ابزار نود یا سرور پروکسی ایجاد نمی‌کند.</p>
             <div class="actions">
               <button class="primary" type="submit">ساخت کانفیگ</button>
               <button id="download" type="button" disabled>دانلود YAML</button>
@@ -164,9 +242,17 @@
         </section>
 
         <section class="card" aria-labelledby="output-title">
-          <h2 id="output-title">پیش‌نمایش YAML</h2>
+          <div class="section-head">
+            <span class="section-number">02</span>
+            <div>
+              <h2 id="output-title">خروجی آماده</h2>
+              <div class="section-subtitle">پیش‌نمایش پروفایل Mihomo / Clash Meta</div>
+            </div>
+          </div>
+          <div class="output-tools"><span>YAML · UTF-8</span><b>● LOCAL ONLY</b></div>
           <textarea id="output" spellcheck="false" aria-label="خروجی کانفیگ YAML" placeholder="پس از تکمیل فرم، «ساخت کانفیگ» را بزنید." readonly></textarea>
-          <p class="hint">فایل را در Mihomo یا کلاینت سازگار با Clash وارد کنید. پشتیبانی از گزینه‌ها ممکن است بین نسخه‌های کلاینت متفاوت باشد.</p>
+          <p id="output-status" class="output-status">یک پروفایل انتخاب کن تا خروجی اینجا ساخته شود.</p>
+          <p class="hint">فایل را در Mihomo یا کلاینت سازگار با Clash وارد کن. گزینه‌های برخی پروتکل‌ها ممکن است بسته به نسخه کلاینت تفاوت داشته باشند.</p>
         </section>
       </div>
     </main>
@@ -177,7 +263,10 @@
       const errorBox = document.getElementById('error')
       const downloadButton = document.getElementById('download')
       const copyButton = document.getElementById('copy')
+      const dnsOnlyButton = document.getElementById('dns-only')
+      const outputStatus = document.getElementById('output-status')
       const telegram = window.Telegram?.WebApp
+      let generatedFileName = 'mihomo-config'
 
       if (telegram) {
         telegram.ready()
@@ -236,6 +325,50 @@
         return value
       }
 
+      function cloudflareDnsYaml() {
+        return [
+          'dns:',
+          '  enable: true',
+          '  ipv6: false',
+          '  enhanced-mode: fake-ip',
+          '  fake-ip-range: 198.18.0.1/16',
+          '  default-nameserver:',
+          '    - 1.1.1.1',
+          '    - 1.0.0.1',
+          '  nameserver:',
+          '    - https://cloudflare-dns.com/dns-query',
+          '  proxy-server-nameserver:',
+          '    - 1.1.1.1',
+          '    - 1.0.0.1',
+        ]
+      }
+
+      function makeDnsOnlyConfig() {
+        return [
+          'mixed-port: 7890',
+          'allow-lan: false',
+          'mode: rule',
+          'log-level: info',
+          'ipv6: false',
+          ...cloudflareDnsYaml(),
+          'rules:',
+          '  - MATCH,DIRECT',
+        ].join('\n') + '\n'
+      }
+
+      function showConfig(config, fileName, status, dnsOnly = false) {
+        output.value = config
+        generatedFileName = fileName
+        downloadButton.disabled = false
+        copyButton.disabled = false
+        outputStatus.textContent = status
+        outputStatus.classList.toggle('dns-only-note', dnsOnly)
+        if (telegram?.MainButton) {
+          telegram.MainButton.setText('کپی کانفیگ')
+          telegram.MainButton.show()
+        }
+      }
+
       function makeConfig(data) {
         const type = String(data.get('type'))
         const name = requiredValue(data, 'name', 'نام کانفیگ')
@@ -249,6 +382,7 @@
           'mode: rule',
           'log-level: info',
           'ipv6: false',
+          ...cloudflareDnsYaml(),
           'proxies:',
           `  - name: ${yamlString(name)}`,
           `    type: ${type}`,
@@ -331,37 +465,49 @@
           errorBox.textContent = ''
           downloadButton.disabled = true
           copyButton.disabled = true
+          generatedFileName = 'mihomo-config'
+          outputStatus.textContent = 'یک پروفایل انتخاب کن تا خروجی اینجا ساخته شود.'
+          outputStatus.classList.remove('dns-only-note')
           telegram?.MainButton?.hide()
           updateFields()
         })
+      })
+      dnsOnlyButton.addEventListener('click', () => {
+        errorBox.textContent = ''
+        showConfig(
+          makeDnsOnlyConfig(),
+          'cloudflare-dns',
+          'پروفایل DNS آماده است؛ ترافیک مستقیم می‌رود و این خروجی سرور پروکسی ندارد.',
+          true,
+        )
       })
       form.addEventListener('submit', (event) => {
         event.preventDefault()
         errorBox.textContent = ''
         try {
-          output.value = makeConfig(new FormData(form))
-          downloadButton.disabled = false
-          copyButton.disabled = false
-          if (telegram?.MainButton) {
-            telegram.MainButton.setText('کپی کانفیگ')
-            telegram.MainButton.show()
-          }
+          const data = new FormData(form)
+          const name = requiredValue(data, 'name', 'نام کانفیگ')
+          showConfig(
+            makeConfig(data),
+            name.replace(/[^a-zA-Z0-9_-]+/g, '-').replace(/^-+|-+$/g, '') || 'mihomo-config',
+            'کانفیگ ساخته شد؛ DNS امن Cloudflare به‌صورت خودکار اضافه شده است.',
+          )
         } catch (error) {
           output.value = ''
           downloadButton.disabled = true
           copyButton.disabled = true
+          generatedFileName = 'mihomo-config'
+          outputStatus.textContent = 'اطلاعات را بررسی و دوباره امتحان کن.'
+          outputStatus.classList.remove('dns-only-note')
           telegram?.MainButton?.hide()
           errorBox.textContent = error instanceof Error ? error.message : 'ساخت کانفیگ ناموفق بود.'
         }
       })
       downloadButton.addEventListener('click', () => {
-        const name = (document.getElementById('name').value.trim() || 'mihomo-config')
-          .replace(/[^a-zA-Z0-9_-]+/g, '-')
-          .replace(/^-+|-+$/g, '') || 'mihomo-config'
         const blob = new Blob([output.value], { type: 'text/yaml;charset=utf-8' })
         const link = document.createElement('a')
         link.href = URL.createObjectURL(blob)
-        link.download = `${name}.yaml`
+        link.download = `${generatedFileName}.yaml`
         link.click()
         setTimeout(() => URL.revokeObjectURL(link.href), 1000)
       })

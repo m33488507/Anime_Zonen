@@ -1,6 +1,6 @@
 ## Free browser-only config builder
 
-This repository includes a static [Clash / Mihomo config builder](https://m33488507.github.io/Anime_Zonen/), with Telegram Mini App support. It creates downloadable YAML for VLESS, VMess, Trojan, and Shadowsocks using your own node details. Values stay in the browser; it does not operate a proxy server. GitHub Pages serves `index.html` from the `main` branch root. To launch it in Telegram, create a bot with @BotFather and set its Mini App/menu-button URL to the published Pages address; no bot token is needed in this repository.
+This repository includes a static [Clash / Mihomo config builder](https://m33488507.github.io/Anime_Zonen/), with Telegram Mini App support and automatic Cloudflare DNS-over-HTTPS settings. It creates downloadable YAML for VLESS, VMess, Trojan, and Shadowsocks using your own node details, or a direct DNS-only profile without node details. Cloudflare DNS is not a proxy/VPN server; a working proxy profile still needs a real node. Values stay in the browser. GitHub Pages serves `index.html` from the `main` branch root. To launch it in Telegram, create a bot with @BotFather and set its Mini App/menu-button URL to the published Pages address; no bot token is needed in this repository.
 
 <p align="center">
   <a href="https://github.com/PasarGuard/panel" target="_blank" rel="noopener noreferrer">
