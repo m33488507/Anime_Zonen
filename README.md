@@ -1,3 +1,7 @@
+## Free browser-only config builder
+
+This repository also includes a static [Clash / Mihomo config builder](https://m33488507.github.io/Anime_Zonen/). It creates downloadable YAML for VLESS, VMess, Trojan, and Shadowsocks using your own node details. The values stay in the browser; it does not operate a proxy server. GitHub Pages must be enabled once under **Settings → Pages → Build and deployment → GitHub Actions**.
+
 <p align="center">
   <a href="https://github.com/PasarGuard/panel" target="_blank" rel="noopener noreferrer">
     <picture>

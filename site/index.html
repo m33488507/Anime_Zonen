@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111827" />
+    <title>سازنده کانفیگ Mihomo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Tahoma, Arial, sans-serif;
+        background: #0b1120;
+        color: #e5e7eb;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #172554 0, #0b1120 55%); }
+      main { width: min(100% - 28px, 980px); margin: 0 auto; padding: 38px 0 56px; }
+      header { margin-bottom: 24px; }
+      h1 { margin: 0 0 10px; font-size: clamp(24px, 5vw, 36px); color: #fff; }
+      .intro, .notice, .hint { line-height: 1.8; color: #aab4c6; }
+      .notice { margin: 18px 0; padding: 13px 16px; border: 1px solid #854d0e; border-radius: 12px; background: #42200666; color: #fde68a; }
+      .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+      .card { padding: 20px; border: 1px solid #263244; border-radius: 16px; background: #111827e8; box-shadow: 0 18px 50px #0003; }
+      h2 { margin: 0 0 18px; font-size: 19px; color: #f9fafb; }
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .field { display: grid; gap: 7px; min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: 13px; color: #cbd5e1; }
+      input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #3b475a; border-radius: 9px; background: #0b1220; color: #f8fafc; font: inherit; }
+      input:focus, select:focus { outline: 2px solid #38bdf8; outline-offset: 1px; border-color: transparent; }
+      input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: #38bdf8; }
+      .check { display: flex; align-items: center; gap: 9px; min-height: 42px; }
+      .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
+      button { min-height: 42px; padding: 9px 15px; border: 1px solid #475569; border-radius: 9px; background: #1e293b; color: #f8fafc; cursor: pointer; font: inherit; }
+      button.primary { border-color: #0284c7; background: #0369a1; }
+      button:hover { filter: brightness(1.16); }
+      button:disabled { opacity: .48; cursor: not-allowed; }
+      #output { width: 100%; min-height: 390px; padding: 14px; direction: ltr; text-align: left; resize: vertical; border: 1px solid #334155; border-radius: 10px; background: #080d17; color: #c4f1d0; font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
+      #error { min-height: 22px; margin-top: 9px; color: #fca5a5; font-size: 13px; }
+      .hint { margin: 14px 0 0; font-size: 12px; }
+      .hidden { display: none !important; }
+      @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+      @media (max-width: 480px) { main { width: min(100% - 20px, 980px); padding-top: 25px; } .card { padding: 15px; } .fields { grid-template-columns: 1fr; } .field.full { grid-column: auto; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>سازنده کانفیگ Clash / Mihomo</h1>
+        <p class="intro">مشخصات نود خودتان را وارد کنید، کانفیگ را بسازید و فایل YAML را دانلود کنید.</p>
+        <div class="notice">این ابزار فقط کانفیگ کلاینت می‌سازد و اطلاعات را به سرور ارسال یا ذخیره نمی‌کند. برای اتصال واقعی باید یک نود فعال و مشخصات معتبر داشته باشید؛ GitHub سرور پروکسی اجرا نمی‌کند.</div>
+      </header>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="form-title">
+          <h2 id="form-title">مشخصات نود</h2>
+          <form id="config-form">
+            <div class="fields">
+              <div class="field">
+                <label for="name">نام کانفیگ</label>
+                <input id="name" name="name" value="My Proxy" maxlength="64" required />
+              </div>
+              <div class="field">
+                <label for="type">پروتکل</label>
+                <select id="type" name="type">
+                  <option value="vless">VLESS</option>
+                  <option value="vmess">VMess</option>
+                  <option value="trojan">Trojan</option>
+                  <option value="ss">Shadowsocks</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="server">آدرس سرور (IP یا دامنه)</label>
+                <input id="server" name="server" autocomplete="off" placeholder="node.example.com" required />
+              </div>
+              <div class="field">
+                <label for="port">پورت</label>
+                <input id="port" name="port" type="number" min="1" max="65535" value="443" required />
+              </div>
+
+              <div class="field full protocol-fields" data-protocol="vless vmess">
+                <label for="uuid">UUID</label>
+                <input id="uuid" name="uuid" autocomplete="off" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              </div>
+              <div class="field full protocol-fields hidden" data-protocol="trojan ss">
+                <label for="password">رمز عبور</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" />
+              </div>
+              <div class="field full protocol-fields hidden" data-protocol="ss">
+                <label for="cipher">روش رمزنگاری Shadowsocks</label>
+                <select id="cipher" name="cipher">
+                  <option value="aes-128-gcm">aes-128-gcm</option>
+                  <option value="aes-256-gcm">aes-256-gcm</option>
+                  <option value="chacha20-ietf-poly1305">chacha20-ietf-poly1305</option>
+                  <option value="2022-blake3-aes-128-gcm">2022-blake3-aes-128-gcm</option>
+                  <option value="2022-blake3-aes-256-gcm">2022-blake3-aes-256-gcm</option>
+                  <option value="2022-blake3-chacha20-poly1305">2022-blake3-chacha20-poly1305</option>
+                </select>
+              </div>
+
+              <div class="field protocol-fields" data-protocol="vless vmess trojan">
+                <label for="security">امنیت اتصال</label>
+                <select id="security" name="security">
+                  <option value="tls">TLS</option>
+                  <option value="reality">Reality (فقط VLESS)</option>
+                  <option value="none">بدون TLS</option>
+                </select>
+              </div>
+              <div class="field protocol-fields" data-protocol="vless vmess trojan">
+                <label for="network">انتقال</label>
+                <select id="network" name="network">
+                  <option value="tcp">TCP</option>
+                  <option value="ws">WebSocket</option>
+                  <option value="grpc">gRPC</option>
+                </select>
+              </div>
+              <div class="field protocol-fields" data-protocol="vless vmess trojan">
+                <label for="sni">SNI / Server Name (اختیاری)</label>
+                <input id="sni" name="sni" autocomplete="off" placeholder="cdn.example.com" />
+              </div>
+              <div class="field protocol-fields" data-protocol="vless vmess">
+                <label for="flow">Flow (اختیاری)</label>
+                <select id="flow" name="flow">
+                  <option value="">بدون Flow</option>
+                  <option value="xtls-rprx-vision">xtls-rprx-vision</option>
+                </select>
+              </div>
+              <div class="field protocol-fields hidden" data-protocol="vless vmess trojan">
+                <label for="ws-path">مسیر WebSocket</label>
+                <input id="ws-path" name="wsPath" value="/" />
+              </div>
+              <div class="field protocol-fields hidden" data-protocol="vless vmess trojan">
+                <label for="ws-host">هدر Host (اختیاری)</label>
+                <input id="ws-host" name="wsHost" autocomplete="off" />
+              </div>
+              <div class="field protocol-fields hidden" data-protocol="vless vmess trojan">
+                <label for="grpc-service">نام سرویس gRPC</label>
+                <input id="grpc-service" name="grpcService" />
+              </div>
+              <div class="field full protocol-fields hidden" data-protocol="vless">
+                <label for="reality-key">Reality public key</label>
+                <input id="reality-key" name="realityKey" autocomplete="off" />
+              </div>
+              <div class="field protocol-fields hidden" data-protocol="vless">
+                <label for="reality-short-id">Reality short ID</label>
+                <input id="reality-short-id" name="realityShortId" autocomplete="off" />
+              </div>
+              <div class="field full check protocol-fields hidden" data-protocol="vless vmess trojan">
+                <input id="skip-cert" name="skipCert" type="checkbox" />
+                <label for="skip-cert">نادیده‌گرفتن اعتبار گواهی TLS (فقط در صورت نیاز)</label>
+              </div>
+            </div>
+            <p class="hint">مقادیر را از مدیر نود یا سرور خود بگیرید. این صفحه کانفیگ سرور ایجاد نمی‌کند.</p>
+            <div class="actions">
+              <button class="primary" type="submit">ساخت کانفیگ</button>
+              <button id="download" type="button" disabled>دانلود YAML</button>
+              <button id="copy" type="button" disabled>کپی</button>
+              <button id="reset" type="reset">پاک‌کردن فرم</button>
+            </div>
+            <div id="error" role="alert"></div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="output-title">
+          <h2 id="output-title">پیش‌نمایش YAML</h2>
+          <textarea id="output" spellcheck="false" aria-label="خروجی کانفیگ YAML" placeholder="پس از تکمیل فرم، «ساخت کانفیگ» را بزنید." readonly></textarea>
+          <p class="hint">فایل را در Mihomo یا کلاینت سازگار با Clash وارد کنید. پشتیبانی از گزینه‌ها ممکن است بین نسخه‌های کلاینت متفاوت باشد.</p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const form = document.getElementById('config-form')
+      const output = document.getElementById('output')
+      const errorBox = document.getElementById('error')
+      const downloadButton = document.getElementById('download')
+      const copyButton = document.getElementById('copy')
+
+      function selectedType() {
+        return document.getElementById('type').value
+      }
+
+      function updateFields() {
+        const type = selectedType()
+        const security = document.getElementById('security').value
+        const network = document.getElementById('network').value
+        const hasField = (element, id) => element.id === id || Boolean(element.querySelector(`#${id}`))
+        document.querySelectorAll('[data-protocol]').forEach((element) => {
+          const protocols = element.dataset.protocol.split(' ')
+          let visible = protocols.includes(type)
+          if (hasField(element, 'flow')) visible &&= type === 'vless'
+          if (hasField(element, 'reality-key') || hasField(element, 'reality-short-id')) visible &&= type === 'vless' && security === 'reality'
+          if (hasField(element, 'ws-path') || hasField(element, 'ws-host')) visible &&= network === 'ws'
+          if (hasField(element, 'grpc-service')) visible &&= network === 'grpc'
+          if (hasField(element, 'skip-cert')) visible &&= security !== 'none'
+          element.classList.toggle('hidden', !visible)
+        })
+        const realityOption = document.querySelector('#security option[value="reality"]')
+        realityOption.disabled = type !== 'vless'
+        if (type !== 'vless' && security === 'reality') document.getElementById('security').value = 'tls'
+      }
+
+      function yamlString(value) {
+        return JSON.stringify(String(value))
+      }
+
+      function requiredValue(data, key, label) {
+        const value = String(data.get(key) || '').trim()
+        if (!value) throw new Error(`${label} را وارد کنید.`)
+        return value
+      }
+
+      function makeConfig(data) {
+        const type = String(data.get('type'))
+        const name = requiredValue(data, 'name', 'نام کانفیگ')
+        const server = requiredValue(data, 'server', 'آدرس سرور')
+        if (/\s|[/\\?#]/.test(server)) throw new Error('آدرس سرور نباید فاصله یا مسیر داشته باشد.')
+        const port = Number(data.get('port'))
+        if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('پورت باید عددی بین 1 تا 65535 باشد.')
+        const lines = [
+          'mixed-port: 7890',
+          'allow-lan: false',
+          'mode: rule',
+          'log-level: info',
+          'ipv6: false',
+          'proxies:',
+          `  - name: ${yamlString(name)}`,
+          `    type: ${type}`,
+          `    server: ${yamlString(server)}`,
+          `    port: ${port}`,
+        ]
+
+        if (type === 'ss') {
+          lines.push(`    cipher: ${yamlString(data.get('cipher'))}`)
+          lines.push(`    password: ${yamlString(requiredValue(data, 'password', 'رمز Shadowsocks'))}`)
+          lines.push('    udp: true')
+        } else {
+          if (type === 'vless' || type === 'vmess') {
+            lines.push(`    uuid: ${yamlString(requiredValue(data, 'uuid', 'UUID'))}`)
+          } else {
+            lines.push(`    password: ${yamlString(requiredValue(data, 'password', 'رمز عبور'))}`)
+          }
+          if (type === 'vmess') {
+            lines.push('    alterId: 0')
+            lines.push('    cipher: auto')
+          }
+
+          const security = String(data.get('security'))
+          const network = String(data.get('network'))
+          const flow = String(data.get('flow') || '')
+          if (security === 'reality' && network !== 'tcp') throw new Error('Reality فقط با انتقال TCP ساخته می‌شود.')
+          if (type === 'vless' && flow && (security === 'none' || network !== 'tcp')) throw new Error('Flow انتخاب‌شده به TLS و انتقال TCP نیاز دارد.')
+          if (security !== 'none') {
+            lines.push('    tls: true')
+            const sni = String(data.get('sni') || '').trim()
+            if (sni) lines.push(`    ${type === 'trojan' ? 'sni' : 'servername'}: ${yamlString(sni)}`)
+            if (data.has('skipCert')) lines.push('    skip-cert-verify: true')
+          }
+          if (type === 'vless' && flow) lines.push(`    flow: ${yamlString(flow)}`)
+          if (type === 'vless' && security === 'reality') {
+            const publicKey = requiredValue(data, 'realityKey', 'Reality public key')
+            const shortId = requiredValue(data, 'realityShortId', 'Reality short ID')
+            lines.push('    client-fingerprint: chrome')
+            lines.push('    reality-opts:')
+            lines.push(`      public-key: ${yamlString(publicKey)}`)
+            lines.push(`      short-id: ${yamlString(shortId)}`)
+          }
+
+          if (network !== 'tcp') {
+            lines.push(`    network: ${network}`)
+            if (network === 'ws') {
+              const path = String(data.get('wsPath') || '/').trim() || '/'
+              lines.push('    ws-opts:')
+              lines.push(`      path: ${yamlString(path)}`)
+              const wsHost = String(data.get('wsHost') || '').trim()
+              if (wsHost) {
+                lines.push('      headers:')
+                lines.push(`        Host: ${yamlString(wsHost)}`)
+              }
+            } else {
+              lines.push('    grpc-opts:')
+              lines.push(`      grpc-service-name: ${yamlString(requiredValue(data, 'grpcService', 'نام سرویس gRPC'))}`)
+            }
+          }
+          lines.push('    udp: true')
+        }
+
+        lines.push(
+          'proxy-groups:',
+          '  - name: "PROXY"',
+          '    type: select',
+          '    proxies:',
+          `      - ${yamlString(name)}`,
+          '      - DIRECT',
+          'rules:',
+          '  - MATCH,PROXY',
+        )
+        return lines.join('\n') + '\n'
+      }
+
+      form.addEventListener('change', updateFields)
+      form.addEventListener('reset', () => {
+        setTimeout(() => {
+          output.value = ''
+          errorBox.textContent = ''
+          downloadButton.disabled = true
+          copyButton.disabled = true
+          updateFields()
+        })
+      })
+      form.addEventListener('submit', (event) => {
+        event.preventDefault()
+        errorBox.textContent = ''
+        try {
+          output.value = makeConfig(new FormData(form))
+          downloadButton.disabled = false
+          copyButton.disabled = false
+        } catch (error) {
+          output.value = ''
+          downloadButton.disabled = true
+          copyButton.disabled = true
+          errorBox.textContent = error instanceof Error ? error.message : 'ساخت کانفیگ ناموفق بود.'
+        }
+      })
+      downloadButton.addEventListener('click', () => {
+        const name = (document.getElementById('name').value.trim() || 'mihomo-config')
+          .replace(/[^a-zA-Z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'mihomo-config'
+        const blob = new Blob([output.value], { type: 'text/yaml;charset=utf-8' })
+        const link = document.createElement('a')
+        link.href = URL.createObjectURL(blob)
+        link.download = `${name}.yaml`
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+      })
+      copyButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(output.value)
+          copyButton.textContent = 'کپی شد'
+          setTimeout(() => { copyButton.textContent = 'کپی' }, 1500)
+        } catch {
+          output.focus()
+          output.select()
+          document.execCommand('copy')
+        }
+      })
+      updateFields()
+    </script>
+  </body>
+</html>
