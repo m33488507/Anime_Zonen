@@ -323,17 +323,17 @@
         <div class="section-head">
           <span class="section-number">03</span>
           <div>
-            <h2 id="awg-title">سازنده AmneziaWG</h2>
-            <div class="section-subtitle">تبدیل پروفایل WireGuard خودت به چند نسخه AmneziaWG</div>
+            <h2 id="awg-title">سازنده کانفیگ WireGuard / AmneziaWG</h2>
+            <div class="section-subtitle">ساخت فایل از تنظیمات واقعی خودت، بدون تغییر پارامترهای سرور</div>
           </div>
         </div>
-        <p class="awg-intro">فایل موجود را وارد کن یا مشخصات را دستی پر کن؛ کلیدها فقط داخل مرورگر می‌مانند. می‌توانی endpointهای کاندید را جایگزین و برای هرکدام فایل جدا بسازی. این ابزار حساب یا سرور جدید نمی‌سازد و نمی‌تواند سرعت یا دسترسی IPها را تضمین کند.</p>
+        <p class="awg-intro">فایل کامل .conf را وارد کن تا همان تنظیمات حفظ شوند، یا مشخصات را دستی وارد کن. کلیدها فقط داخل مرورگر می‌مانند. این ابزار هیچ IP، کلید یا پارامتر سمت‌سرور اختراع نمی‌کند.</p>
 
         <div class="awg-grid">
           <div class="awg-subcard">
             <h3>۱ · پروفایل پایه</h3>
             <div class="field">
-              <label for="awg-file">واردکردن فایل .conf (اختیاری)</label>
+              <label for="awg-file">واردکردن فایل .conf (پیشنهادی)</label>
               <input id="awg-file" type="file" accept=".conf,.txt,text/plain" />
             </div>
             <div class="field" style="margin-top:12px">
@@ -350,45 +350,18 @@
           </div>
 
           <div class="awg-subcard">
-            <h3>۲ · endpoint و پارامترها</h3>
-            <div class="field">
-              <label for="awg-endpoint">Endpoint</label>
-              <select id="awg-endpoint">
-                <option value="original">استفاده از endpoint فایل</option>
-              </select>
-            </div>
-            <div class="awg-actions">
-              <button id="awg-refresh-ips" type="button">به‌روزرسانی IPهای کاندید</button>
-              <span id="awg-ip-status" class="awg-note">فهرست عمومی بارگذاری نشده</span>
-            </div>
-            <p class="awg-note">منبع فهرست IP: <a href="https://github.com/DarknessShade/Amnezia-VPN-Config" target="_blank" rel="noopener noreferrer">DarknessShade/Amnezia-VPN-Config</a>. این IPها فقط کاندیدند و توسط این ابزار تست نمی‌شوند.</p>
+            <h3>۲ · تنظیمات محلی</h3>
             <div class="field" style="margin-top:12px">
-              <label for="awg-custom-endpoint">Endpoint دستی (host:port)</label>
-              <input id="awg-custom-endpoint" dir="ltr" autocomplete="off" placeholder="host.example:2408" />
-            </div>
-            <div class="field" style="margin-top:14px">
-              <label for="awg-preset">پروفایل Junk</label>
-              <select id="awg-preset">
-                <option value="balanced">متعادل · پیشنهادی</option>
-                <option value="light">سبک</option>
-                <option value="heavy">سنگین · سربار بیشتر</option>
-                <option value="custom">دلخواه</option>
-              </select>
-            </div>
-            <div id="awg-custom-settings" class="awg-row hidden" style="margin-top:12px">
-              <div class="field"><label for="awg-jc">Jc</label><input id="awg-jc" type="number" min="1" max="128" value="3" /></div>
-              <div class="field"><label for="awg-jmin">Jmin</label><input id="awg-jmin" type="number" min="0" max="1279" value="10" /></div>
-              <div class="field"><label for="awg-jmax">Jmax</label><input id="awg-jmax" type="number" min="1" max="1280" value="40" /></div>
+              <label for="awg-custom-endpoint">Endpoint از سرویس‌دهنده (خالی = همان فایل)</label>
+              <input id="awg-custom-endpoint" dir="ltr" autocomplete="off" placeholder="host:port" />
             </div>
             <div class="awg-row two" style="margin-top:12px">
-              <div class="field"><label for="awg-mtu">MTU</label><input id="awg-mtu" type="number" min="576" max="1500" value="1280" /></div>
-              <div class="field"><label for="awg-dns-override">DNS (اختیاری)</label><input id="awg-dns-override" dir="ltr" placeholder="خالی = DNS فایل اصلی" /></div>
+              <div class="field"><label for="awg-mtu">MTU (خالی = حفظ فایل)</label><input id="awg-mtu" type="number" min="576" max="1500" placeholder="بدون تغییر" /></div>
+              <div class="field"><label for="awg-dns-override">DNS (خالی = حفظ فایل)</label><input id="awg-dns-override" dir="ltr" placeholder="مثال: 1.1.1.1" /></div>
             </div>
-            <p class="awg-note">سرعت به سرور، مسیر شبکه و کلاینت بستگی دارد؛ تغییر این مقادیر یا انتخاب IP کاندید سرعت را زیاد نمی‌کند و ممکن است اتصال را قطع کند. از پارامترهای سازگار با سرورت استفاده کن.</p>
+            <p class="awg-note">Jc/Jmin/Jmax و S/H/I در فایل عیناً حفظ می‌شوند؛ اگر فایلشان را ندارد، این ابزار حدس نمی‌زند. تغییر MTU یا DNS پینگ/سرعت را تضمین نمی‌کند و مقدار نامناسب MTU می‌تواند باعث packet loss شود.</p>
             <div class="awg-actions">
-              <button id="awg-randomize" type="button">تنظیم تصادفی معتبر</button>
-              <button id="awg-generate-one" class="primary" type="button">ساخت نسخه انتخابی</button>
-              <button id="awg-generate-all" type="button">ساخت نسخه برای همه IPها</button>
+              <button id="awg-generate-one" class="primary" type="button">ساخت فایل</button>
             </div>
           </div>
         </div>
@@ -418,10 +391,8 @@
       const outputStatus = document.getElementById('output-status')
       const telegram = window.Telegram?.WebApp
       let generatedFileName = 'mihomo-config'
-      const awgEndpointSelect = document.getElementById('awg-endpoint')
       const awgSource = document.getElementById('awg-source')
       const awgError = document.getElementById('awg-error')
-      const awgIpStatus = document.getElementById('awg-ip-status')
       const awgOutput = document.getElementById('awg-output')
       let awgGeneratedProfiles = []
 
@@ -511,11 +482,12 @@
       }
 
       function parseWireGuardConfig(text) {
+        const sourceLines = String(text).split(/\r?\n/)
         const interfaceValues = {}
         const peers = []
         let section = ''
 
-        for (const rawLine of String(text).split(/\r?\n/)) {
+        for (const rawLine of sourceLines) {
           const line = rawLine.trim()
           if (!line || line.startsWith('#') || line.startsWith(';')) continue
           const sectionMatch = line.match(/^\[(interface|peer)\]$/i)
@@ -533,7 +505,7 @@
         }
 
         if (peers.length > 1) throw new Error('فایل چند Peer دارد؛ برای جلوگیری از ساخت خروجی ناقص، هر Peer را جداگانه وارد کن.')
-        return { interfaceValues, peer: peers[0] || {} }
+        return { interfaceValues, peer: peers[0] || {}, sourceLines }
       }
 
       function readAwgProfile() {
@@ -560,95 +532,97 @@
           document.getElementById('awg-address').value = profile.interfaceValues.address || ''
           document.getElementById('awg-public-key').value = profile.peer.publickey || ''
           document.getElementById('awg-allowed-ips').value = profile.peer.allowedips || ''
-          if (profile.interfaceValues.mtu) document.getElementById('awg-mtu').value = profile.interfaceValues.mtu
+          document.getElementById('awg-mtu').value = profile.interfaceValues.mtu || ''
         } catch {
           return
         }
       }
 
-      function loadAwgSettings() {
-        const preset = document.getElementById('awg-preset').value
-        const settings = {
-          light: { jc: 3, jmin: 1, jmax: 3 },
-          balanced: { jc: 3, jmin: 10, jmax: 40 },
-          heavy: { jc: 5, jmin: 10, jmax: 40 },
-        }
-        const values = preset === 'custom'
-          ? {
-              jc: Number(document.getElementById('awg-jc').value),
-              jmin: Number(document.getElementById('awg-jmin').value),
-              jmax: Number(document.getElementById('awg-jmax').value),
-            }
-          : settings[preset]
-        const mtu = Number(document.getElementById('awg-mtu').value)
-        if (!Number.isInteger(values.jc) || values.jc < 1 || values.jc > 128) throw new Error('Jc باید بین 1 و 128 باشد.')
-        if (!Number.isInteger(values.jmin) || values.jmin < 0 || values.jmin > 1279) throw new Error('Jmin خارج از محدوده است.')
-        if (!Number.isInteger(values.jmax) || values.jmax <= values.jmin || values.jmax > 1280) throw new Error('Jmax باید از Jmin بزرگ‌تر و حداکثر 1280 باشد.')
-        if (!Number.isInteger(mtu) || mtu < 576 || mtu > 1500) throw new Error('MTU باید بین 576 و 1500 باشد.')
-        return { ...values, mtu }
-      }
-
-      function buildAwgConfig(profile, endpoint, settings) {
+      function buildAwgConfig(profile, endpoint) {
         const endpointValue = parseAwgEndpoint(endpoint).value
-        const base = profile.interfaceValues
-        const peer = profile.peer
-        const dns = document.getElementById('awg-dns-override').value.trim() || base.dns || '1.1.1.1, 1.0.0.1'
-        const lines = [
-          '# AmneziaWG profile generated locally; based on an existing WireGuard profile',
-          '[Interface]',
-          `PrivateKey = ${base.privatekey}`,
-          `Address = ${base.address}`,
-          `DNS = ${dns}`,
-          `MTU = ${settings.mtu}`,
-          `Jc = ${settings.jc}`,
-          `Jmin = ${settings.jmin}`,
-          `Jmax = ${settings.jmax}`,
-          `S1 = ${base.s1 || peer.s1 || 0}`,
-          `S2 = ${base.s2 || peer.s2 || 0}`,
-          `H1 = ${base.h1 || peer.h1 || 1}`,
-          `H2 = ${base.h2 || peer.h2 || 2}`,
-          `H3 = ${base.h3 || peer.h3 || 3}`,
-          `H4 = ${base.h4 || peer.h4 || 4}`,
-        ]
-        for (const key of ['i1', 'i2', 'i3', 'i4', 'i5']) {
-          const value = base[key] || peer[key]
-          if (value) lines.push(`${key.toUpperCase()} = ${value}`)
+        const mtuInput = document.getElementById('awg-mtu').value.trim()
+        const dnsInput = document.getElementById('awg-dns-override').value.trim()
+        if (mtuInput) {
+          const mtu = Number(mtuInput)
+          if (!Number.isInteger(mtu) || mtu < 576 || mtu > 1500) throw new Error('MTU باید بین 576 و 1500 باشد.')
         }
-        if (base.randomtrailers || peer.randomtrailers) lines.push('RandomTrailers = on')
-        if (base.disablecookies || peer.disablecookies) lines.push('DisableCookies = on')
-        lines.push('', '[Peer]', `PublicKey = ${peer.publickey}`)
-        if (peer.presharedkey) lines.push(`PresharedKey = ${peer.presharedkey}`)
-        lines.push(`AllowedIPs = ${peer.allowedips}`)
-        if (peer.persistentkeepalive) lines.push(`PersistentKeepalive = ${peer.persistentkeepalive}`)
-        lines.push(`Endpoint = ${endpointValue}`)
-        return lines.join('\n') + '\n'
-      }
 
-      async function refreshAwgEndpoints() {
-        const button = document.getElementById('awg-refresh-ips')
-        button.disabled = true
-        awgIpStatus.textContent = 'در حال دریافت فهرست عمومی endpointها…'
-        try {
-          const response = await fetch('https://raw.githubusercontent.com/DarknessShade/Amnezia-VPN-Config/main/IP.txt', { cache: 'no-store' })
-          if (!response.ok) throw new Error(`HTTP ${response.status}`)
-          const endpoints = [...new Set((await response.text()).split(/\r?\n/)
-            .map(line => line.trim())
-            .filter(line => line && !line.startsWith('#'))
-            .filter(line => {
-              try { parseAwgEndpoint(line); return true } catch { return false }
-            }))]
-          if (!endpoints.length) throw new Error('فهرست endpoint معتبر خالی است.')
-          const selected = awgEndpointSelect.value
-          awgEndpointSelect.replaceChildren(new Option('استفاده از endpoint فایل', 'original'))
-          for (const endpoint of endpoints) awgEndpointSelect.add(new Option(endpoint, endpoint))
-          if ([...awgEndpointSelect.options].some(option => option.value === selected)) awgEndpointSelect.value = selected
-          awgIpStatus.textContent = `${endpoints.length} IP کاندید · پینگ/دسترسی از مرورگر تأیید نشده`
-        } catch (error) {
-          awgIpStatus.textContent = 'فهرست در دسترس نیست؛ endpoint فایل یا مقدار دلخواه را استفاده کن.'
-          console.warn('Could not refresh public endpoint candidates:', error)
-        } finally {
-          button.disabled = false
+        const interfaceOverrides = {
+          privatekey: profile.interfaceValues.privatekey,
+          address: profile.interfaceValues.address,
         }
+        const peerOverrides = {
+          publickey: profile.peer.publickey,
+          allowedips: profile.peer.allowedips,
+          endpoint: endpointValue,
+        }
+        if (dnsInput) interfaceOverrides.dns = dnsInput
+        if (mtuInput) interfaceOverrides.mtu = mtuInput
+
+        if (!profile.sourceLines.some(line => /^\s*\[(interface|peer)\]\s*$/i.test(line))) {
+          const lines = [
+            '[Interface]',
+            `PrivateKey = ${interfaceOverrides.privatekey}`,
+            `Address = ${interfaceOverrides.address}`,
+          ]
+          if (interfaceOverrides.dns) lines.push(`DNS = ${interfaceOverrides.dns}`)
+          if (interfaceOverrides.mtu) lines.push(`MTU = ${interfaceOverrides.mtu}`)
+          lines.push('', '[Peer]', `PublicKey = ${peerOverrides.publickey}`, `AllowedIPs = ${peerOverrides.allowedips}`, `Endpoint = ${peerOverrides.endpoint}`)
+          return lines.join('\n') + '\n'
+        }
+
+        const overrides = { interface: interfaceOverrides, peer: peerOverrides }
+        const seen = { interface: new Set(), peer: new Set() }
+        const output = []
+        let section = ''
+        const appendMissing = (name) => {
+          const values = overrides[name]
+          for (const [key, value] of Object.entries(values)) {
+            if (value && !seen[name].has(key)) {
+              output.push(`${key} = ${value}`)
+              seen[name].add(key)
+            }
+          }
+        }
+
+        for (const rawLine of profile.sourceLines) {
+          const sectionMatch = rawLine.trim().match(/^\[(interface|peer)\]$/i)
+          if (sectionMatch) {
+            if (section) appendMissing(section)
+            section = sectionMatch[1].toLowerCase()
+            output.push(rawLine)
+            continue
+          }
+          const separator = rawLine.indexOf('=')
+          if (section && separator > 0) {
+            const key = rawLine.slice(0, separator).trim().toLowerCase()
+            const replacement = overrides[section][key]
+            if (replacement) {
+              seen[section].add(key)
+              output.push(`${rawLine.slice(0, separator + 1)} ${replacement}`)
+              continue
+            }
+          }
+          output.push(rawLine)
+        }
+        if (section) appendMissing(section)
+        const hasInterface = output.some(line => /^\s*\[interface\]\s*$/i.test(line))
+        if (!hasInterface) {
+          const interfaceLines = [
+            '[Interface]',
+            `PrivateKey = ${interfaceOverrides.privatekey}`,
+            `Address = ${interfaceOverrides.address}`,
+          ]
+          if (interfaceOverrides.dns) interfaceLines.push(`DNS = ${interfaceOverrides.dns}`)
+          if (interfaceOverrides.mtu) interfaceLines.push(`MTU = ${interfaceOverrides.mtu}`)
+          output.unshift(...interfaceLines, '')
+          for (const key of Object.keys(interfaceOverrides)) if (interfaceOverrides[key]) seen.interface.add(key)
+        }
+        const hasPeer = output.some(line => /^\s*\[peer\]\s*$/i.test(line))
+        if (!hasPeer) output.push('', '[Peer]')
+        if (!hasPeer) appendMissing('peer')
+        const outputText = output.join('\n').replace(/\n*$/, '\n')
+        return outputText
       }
 
       function downloadAwgProfile(profile) {
@@ -691,30 +665,15 @@
         }
       }
 
-      function generateAwgProfiles(allEndpoints) {
+      function generateAwgProfiles() {
         awgError.textContent = ''
         try {
           const profile = readAwgProfile()
-          const customEndpoint = document.getElementById('awg-custom-endpoint').value.trim()
-          let endpoints
-          if (customEndpoint) endpoints = [customEndpoint]
-          else if (allEndpoints) {
-            endpoints = [...awgEndpointSelect.options]
-              .map(option => option.value)
-              .filter(value => value && value !== 'original')
-            if (!endpoints.length && profile.peer.endpoint) endpoints = [profile.peer.endpoint]
-          } else {
-            const selectedEndpoint = awgEndpointSelect.value
-            endpoints = [selectedEndpoint === 'original' ? profile.peer.endpoint : selectedEndpoint].filter(Boolean)
-          }
-          if (!endpoints.length) throw new Error('یک endpoint انتخاب کن یا آدرس اصلی را داخل فایل پایه قرار بده.')
-          const settings = loadAwgSettings()
-          const configs = endpoints.map(endpoint => ({
-            endpoint: parseAwgEndpoint(endpoint).value,
-            config: buildAwgConfig(profile, endpoint, settings),
-          }))
-          showAwgProfiles(configs)
-          awgIpStatus.textContent = `${configs.length} پروفایل ساخته شد؛ کیفیت اتصال باید در کلاینت خودت سنجیده شود.`
+          const endpoint = document.getElementById('awg-custom-endpoint').value.trim() || profile.peer.endpoint
+          if (!endpoint) throw new Error('Endpoint واقعی سرویس‌دهنده را وارد کن؛ آدرس ساخته‌شده یا حدسی استفاده نکن.')
+          const parsedEndpoint = parseAwgEndpoint(endpoint).value
+          const config = buildAwgConfig(profile, parsedEndpoint)
+          showAwgProfiles([{ endpoint: parsedEndpoint, config }])
         } catch (error) {
           showAwgProfiles([])
           awgError.textContent = error instanceof Error ? error.message : 'ساخت AmneziaWG ناموفق بود.'
@@ -909,21 +868,8 @@
       })
       copyButton.addEventListener('click', copyConfig)
       telegram?.MainButton?.onClick(copyConfig)
-      document.getElementById('awg-preset').addEventListener('change', (event) => {
-        document.getElementById('awg-custom-settings').classList.toggle('hidden', event.target.value !== 'custom')
-      })
-      document.getElementById('awg-refresh-ips').addEventListener('click', refreshAwgEndpoints)
-      document.getElementById('awg-generate-one').addEventListener('click', () => generateAwgProfiles(false))
-      document.getElementById('awg-generate-all').addEventListener('click', () => generateAwgProfiles(true))
+      document.getElementById('awg-generate-one').addEventListener('click', generateAwgProfiles)
       awgSource.addEventListener('input', syncAwgFieldsFromSource)
-      document.getElementById('awg-randomize').addEventListener('click', () => {
-        const jmin = Math.floor(Math.random() * 300) + 1
-        document.getElementById('awg-preset').value = 'custom'
-        document.getElementById('awg-custom-settings').classList.remove('hidden')
-        document.getElementById('awg-jc').value = Math.floor(Math.random() * 8) + 1
-        document.getElementById('awg-jmin').value = jmin
-        document.getElementById('awg-jmax').value = jmin + Math.floor(Math.random() * (1280 - jmin)) + 1
-      })
       document.getElementById('awg-file').addEventListener('change', async (event) => {
         const file = event.target.files?.[0]
         if (!file) return
@@ -931,7 +877,6 @@
           awgSource.value = await file.text()
           syncAwgFieldsFromSource()
           awgError.textContent = ''
-          awgIpStatus.textContent = `فایل ${file.name} فقط در مرورگر خوانده شد.`
         } catch {
           awgError.textContent = 'خواندن فایل ناموفق بود؛ فایل متنی .conf را دوباره انتخاب کن.'
         }
@@ -952,7 +897,6 @@
         if (awgGeneratedProfiles[0]) downloadAwgProfile(awgGeneratedProfiles[0])
       })
       updateFields()
-      refreshAwgEndpoints()
     </script>
   </body>
 </html>
