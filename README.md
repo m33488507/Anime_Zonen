@@ -1,6 +1,6 @@
 ## Free browser-only config builder
 
-This repository also includes a static [Clash / Mihomo config builder](https://m33488507.github.io/Anime_Zonen/), with Telegram Mini App support. It creates downloadable YAML for VLESS, VMess, Trojan, and Shadowsocks using your own node details. The values stay in the browser; it does not operate a proxy server. GitHub Pages must be enabled once under **Settings → Pages → Build and deployment → GitHub Actions**. To launch it in Telegram, create a bot with @BotFather and set its Mini App/menu-button URL to the published Pages address; no bot token is needed in this repository.
+This repository includes a static [Clash / Mihomo config builder](https://m33488507.github.io/Anime_Zonen/), with Telegram Mini App support. It creates downloadable YAML for VLESS, VMess, Trojan, and Shadowsocks using your own node details. Values stay in the browser; it does not operate a proxy server. GitHub Pages serves `index.html` from the `main` branch root. To launch it in Telegram, create a bot with @BotFather and set its Mini App/menu-button URL to the published Pages address; no bot token is needed in this repository.
 
 <p align="center">
   <a href="https://github.com/PasarGuard/panel" target="_blank" rel="noopener noreferrer">
