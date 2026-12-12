@@ -105,6 +105,9 @@ for _ in $(seq 1 60); do
                 rm -f "${PASSWORD_FILE}"
             fi
         fi
+        if [[ -f /root/.ssh/authorized_keys ]]; then
+            sed -i '/ pasarguard-deploy-session$/d' /root/.ssh/authorized_keys
+        fi
         exit 0
     fi
     sleep 2
