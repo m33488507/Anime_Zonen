@@ -96,10 +96,14 @@ for _ in $(seq 1 60); do
         "https://${DOMAIN}/dashboard/" >/dev/null 2>&1; then
         echo "PasarGuard is available at https://${DOMAIN}/dashboard/"
         if [[ -f "${PASSWORD_FILE}" ]]; then
-            echo "Initial credentials:"
-            cat "${PASSWORD_FILE}"
-            echo "Save this password now; it is stored only on this server."
-            rm -f "${PASSWORD_FILE}"
+            if [[ "${PASARGUARD_QUIET:-false}" == "true" ]]; then
+                echo "Initial credentials saved to ${PASSWORD_FILE} on the VPS."
+            else
+                echo "Initial credentials:"
+                cat "${PASSWORD_FILE}"
+                echo "Save this password now; it is stored only on this server."
+                rm -f "${PASSWORD_FILE}"
+            fi
         fi
         exit 0
     fi
