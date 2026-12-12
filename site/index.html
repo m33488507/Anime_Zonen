@@ -2,38 +2,39 @@
 <html lang="fa" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#111827" />
     <title>سازنده کانفیگ Mihomo</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
       :root {
         color-scheme: dark;
         font-family: Tahoma, Arial, sans-serif;
-        background: #0b1120;
-        color: #e5e7eb;
+        background: var(--tg-theme-bg-color, #0b1120);
+        color: var(--tg-theme-text-color, #e5e7eb);
       }
 
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, #172554 0, #0b1120 55%); }
-      main { width: min(100% - 28px, 980px); margin: 0 auto; padding: 38px 0 56px; }
+      body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at top, color-mix(in srgb, var(--tg-theme-button-color, #2563eb) 18%, transparent) 0, var(--tg-theme-bg-color, #0b1120) 58%); }
+      main { width: min(100% - 28px, 980px); margin: 0 auto; padding: max(24px, var(--tg-content-safe-area-inset-top, env(safe-area-inset-top))) 0 max(36px, var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom))); }
       header { margin-bottom: 24px; }
-      h1 { margin: 0 0 10px; font-size: clamp(24px, 5vw, 36px); color: #fff; }
+      h1 { margin: 0 0 10px; font-size: clamp(24px, 5vw, 36px); color: var(--tg-theme-text-color, #fff); }
       .intro, .notice, .hint { line-height: 1.8; color: #aab4c6; }
       .notice { margin: 18px 0; padding: 13px 16px; border: 1px solid #854d0e; border-radius: 12px; background: #42200666; color: #fde68a; }
       .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
-      .card { padding: 20px; border: 1px solid #263244; border-radius: 16px; background: #111827e8; box-shadow: 0 18px 50px #0003; }
-      h2 { margin: 0 0 18px; font-size: 19px; color: #f9fafb; }
+      .card { padding: 20px; border: 1px solid var(--tg-theme-hint-color, #263244); border-radius: 16px; background: color-mix(in srgb, var(--tg-theme-secondary-bg-color, #111827) 92%, transparent); box-shadow: 0 18px 50px #0003; }
+      h2 { margin: 0 0 18px; font-size: 19px; color: var(--tg-theme-text-color, #f9fafb); }
       .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
       .field { display: grid; gap: 7px; min-width: 0; }
       .field.full { grid-column: 1 / -1; }
       label { font-size: 13px; color: #cbd5e1; }
-      input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #3b475a; border-radius: 9px; background: #0b1220; color: #f8fafc; font: inherit; }
+      input, select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid var(--tg-theme-hint-color, #3b475a); border-radius: 9px; background: var(--tg-theme-bg-color, #0b1220); color: var(--tg-theme-text-color, #f8fafc); font: inherit; }
       input:focus, select:focus { outline: 2px solid #38bdf8; outline-offset: 1px; border-color: transparent; }
       input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: #38bdf8; }
       .check { display: flex; align-items: center; gap: 9px; min-height: 42px; }
       .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 17px; }
-      button { min-height: 42px; padding: 9px 15px; border: 1px solid #475569; border-radius: 9px; background: #1e293b; color: #f8fafc; cursor: pointer; font: inherit; }
-      button.primary { border-color: #0284c7; background: #0369a1; }
+      button { min-height: 42px; padding: 9px 15px; border: 1px solid var(--tg-theme-hint-color, #475569); border-radius: 9px; background: var(--tg-theme-secondary-bg-color, #1e293b); color: var(--tg-theme-text-color, #f8fafc); cursor: pointer; font: inherit; }
+      button.primary { border-color: var(--tg-theme-button-color, #0284c7); background: var(--tg-theme-button-color, #0369a1); color: var(--tg-theme-button-text-color, #fff); }
       button:hover { filter: brightness(1.16); }
       button:disabled { opacity: .48; cursor: not-allowed; }
       #output { width: 100%; min-height: 390px; padding: 14px; direction: ltr; text-align: left; resize: vertical; border: 1px solid #334155; border-radius: 10px; background: #080d17; color: #c4f1d0; font: 13px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace; }
@@ -176,6 +177,30 @@
       const errorBox = document.getElementById('error')
       const downloadButton = document.getElementById('download')
       const copyButton = document.getElementById('copy')
+      const telegram = window.Telegram?.WebApp
+
+      if (telegram) {
+        telegram.ready()
+        telegram.expand()
+        telegram.setHeaderColor?.('bg_color')
+        telegram.setBackgroundColor?.('bg_color')
+      }
+
+      async function copyConfig() {
+        try {
+          await navigator.clipboard.writeText(output.value)
+          if (telegram) telegram.showAlert('کانفیگ کپی شد؛ آن را در کلاینت خود وارد کنید.')
+          else {
+            copyButton.textContent = 'کپی شد'
+            setTimeout(() => { copyButton.textContent = 'کپی' }, 1500)
+          }
+        } catch {
+          output.focus()
+          output.select()
+          document.execCommand('copy')
+          if (telegram) telegram.showAlert('کانفیگ انتخاب شد؛ اگر کپی نشد آن را دستی کپی کنید.')
+        }
+      }
 
       function selectedType() {
         return document.getElementById('type').value
@@ -306,6 +331,7 @@
           errorBox.textContent = ''
           downloadButton.disabled = true
           copyButton.disabled = true
+          telegram?.MainButton?.hide()
           updateFields()
         })
       })
@@ -316,10 +342,15 @@
           output.value = makeConfig(new FormData(form))
           downloadButton.disabled = false
           copyButton.disabled = false
+          if (telegram?.MainButton) {
+            telegram.MainButton.setText('کپی کانفیگ')
+            telegram.MainButton.show()
+          }
         } catch (error) {
           output.value = ''
           downloadButton.disabled = true
           copyButton.disabled = true
+          telegram?.MainButton?.hide()
           errorBox.textContent = error instanceof Error ? error.message : 'ساخت کانفیگ ناموفق بود.'
         }
       })
@@ -334,17 +365,8 @@
         link.click()
         setTimeout(() => URL.revokeObjectURL(link.href), 1000)
       })
-      copyButton.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(output.value)
-          copyButton.textContent = 'کپی شد'
-          setTimeout(() => { copyButton.textContent = 'کپی' }, 1500)
-        } catch {
-          output.focus()
-          output.select()
-          document.execCommand('copy')
-        }
-      })
+      copyButton.addEventListener('click', copyConfig)
+      telegram?.MainButton?.onClick(copyConfig)
       updateFields()
     </script>
   </body>
