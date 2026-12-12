@@ -327,7 +327,7 @@
             <div class="section-subtitle">تبدیل پروفایل WireGuard خودت به چند نسخه AmneziaWG</div>
           </div>
         </div>
-        <p class="awg-intro">فایل WireGuard یا AmneziaWG موجودت را وارد کن؛ کلیدها فقط داخل مرورگر می‌مانند. می‌توانی endpointهای کاندید را جایگزین و برای هرکدام فایل جدا بسازی. این ابزار حساب یا سرور جدید نمی‌سازد و سرعت/دسترسی IPها را تضمین نمی‌کند.</p>
+        <p class="awg-intro">فایل موجود را وارد کن یا مشخصات را دستی پر کن؛ کلیدها فقط داخل مرورگر می‌مانند. می‌توانی endpointهای کاندید را جایگزین و برای هرکدام فایل جدا بسازی. این ابزار حساب یا سرور جدید نمی‌سازد و نمی‌تواند سرعت یا دسترسی IPها را تضمین کند.</p>
 
         <div class="awg-grid">
           <div class="awg-subcard">
@@ -337,10 +337,16 @@
               <input id="awg-file" type="file" accept=".conf,.txt,text/plain" />
             </div>
             <div class="field" style="margin-top:12px">
-              <label for="awg-source">یا محتوای فایل را اینجا قرار بده</label>
+              <label for="awg-source">یا محتوای فایل را اینجا قرار بده (اختیاری)</label>
               <textarea id="awg-source" class="awg-source" spellcheck="false" autocomplete="off" placeholder="[Interface]&#10;PrivateKey = …&#10;Address = …&#10;&#10;[Peer]&#10;PublicKey = …&#10;AllowedIPs = 0.0.0.0/0&#10;Endpoint = host:port"></textarea>
             </div>
-            <p class="awg-note">برای اتصال واقعی باید PrivateKey، Address، PublicKey و AllowedIPs از یک سرویس فعال داشته باشی. برای اشتراک‌گذاری، کلید خصوصی را هرگز ارسال نکن.</p>
+            <div class="awg-row two" style="margin-top:12px">
+              <div class="field"><label for="awg-private-key">PrivateKey</label><input id="awg-private-key" type="password" dir="ltr" autocomplete="off" spellcheck="false" /></div>
+              <div class="field"><label for="awg-address">Address</label><input id="awg-address" dir="ltr" autocomplete="off" placeholder="10.0.0.2/32" /></div>
+              <div class="field"><label for="awg-public-key">PublicKey</label><input id="awg-public-key" dir="ltr" autocomplete="off" spellcheck="false" /></div>
+              <div class="field"><label for="awg-allowed-ips">AllowedIPs</label><input id="awg-allowed-ips" dir="ltr" autocomplete="off" placeholder="0.0.0.0/0, ::/0" /></div>
+            </div>
+            <p class="awg-note">این فیلدها از فایل پر می‌شوند و قابل ویرایش‌اند؛ بدون فایل هم می‌توانی آن‌ها را دستی وارد کنی. برای اتصال واقعی باید مقادیر معتبر سرویس خودت را داشته باشی؛ کلید خصوصی را با کسی به‌اشتراک نگذار.</p>
           </div>
 
           <div class="awg-subcard">
@@ -357,7 +363,7 @@
             </div>
             <p class="awg-note">منبع فهرست IP: <a href="https://github.com/DarknessShade/Amnezia-VPN-Config" target="_blank" rel="noopener noreferrer">DarknessShade/Amnezia-VPN-Config</a>. این IPها فقط کاندیدند و توسط این ابزار تست نمی‌شوند.</p>
             <div class="field" style="margin-top:12px">
-              <label for="awg-custom-endpoint">یا endpoint دلخواه (host:port)</label>
+              <label for="awg-custom-endpoint">Endpoint دستی (host:port)</label>
               <input id="awg-custom-endpoint" dir="ltr" autocomplete="off" placeholder="host.example:2408" />
             </div>
             <div class="field" style="margin-top:14px">
@@ -378,7 +384,7 @@
               <div class="field"><label for="awg-mtu">MTU</label><input id="awg-mtu" type="number" min="576" max="1500" value="1280" /></div>
               <div class="field"><label for="awg-dns-override">DNS (اختیاری)</label><input id="awg-dns-override" dir="ltr" placeholder="خالی = DNS فایل اصلی" /></div>
             </div>
-            <p class="awg-note">حالت سنگین، مقادیر تصادفی یا تغییر endpoint لزوماً سرعت را بیشتر نمی‌کنند؛ بعضی سرورها فقط پارامترهای مشخصی را می‌پذیرند. نتیجه را با سرویس‌دهنده و کلاینت خودت بررسی کن.</p>
+            <p class="awg-note">سرعت به سرور، مسیر شبکه و کلاینت بستگی دارد؛ تغییر این مقادیر یا انتخاب IP کاندید سرعت را زیاد نمی‌کند و ممکن است اتصال را قطع کند. از پارامترهای سازگار با سرورت استفاده کن.</p>
             <div class="awg-actions">
               <button id="awg-randomize" type="button">تنظیم تصادفی معتبر</button>
               <button id="awg-generate-one" class="primary" type="button">ساخت نسخه انتخابی</button>
@@ -526,17 +532,38 @@
           else if (section === 'peer' && peers.length) peers[peers.length - 1][key] = value
         }
 
-        const peer = peers[0]
-        const required = [
-          [interfaceValues.privatekey, 'PrivateKey'],
-          [interfaceValues.address, 'Address'],
-          [peer?.publickey, 'PublicKey'],
-          [peer?.allowedips, 'AllowedIPs'],
-        ]
-        const missing = required.filter(([value]) => !value).map(([, key]) => key)
-        if (missing.length) throw new Error(`فایل پایه ناقص است؛ این موارد لازم‌اند: ${missing.join(', ')}`)
         if (peers.length > 1) throw new Error('فایل چند Peer دارد؛ برای جلوگیری از ساخت خروجی ناقص، هر Peer را جداگانه وارد کن.')
-        return { interfaceValues, peer }
+        return { interfaceValues, peer: peers[0] || {} }
+      }
+
+      function readAwgProfile() {
+        const profile = parseWireGuardConfig(awgSource.value)
+        const credentials = [
+          ['awg-private-key', profile.interfaceValues, 'privatekey', 'PrivateKey'],
+          ['awg-address', profile.interfaceValues, 'address', 'Address'],
+          ['awg-public-key', profile.peer, 'publickey', 'PublicKey'],
+          ['awg-allowed-ips', profile.peer, 'allowedips', 'AllowedIPs'],
+        ]
+        for (const [id, values, key] of credentials) {
+          const value = document.getElementById(id).value.trim()
+          if (value) values[key] = value
+        }
+        const missing = credentials.filter(([, values, key]) => !values[key]).map(([, , , label]) => label)
+        if (missing.length) throw new Error(`این فیلدها را تکمیل کن: ${missing.join(', ')}`)
+        return profile
+      }
+
+      function syncAwgFieldsFromSource() {
+        try {
+          const profile = parseWireGuardConfig(awgSource.value)
+          document.getElementById('awg-private-key').value = profile.interfaceValues.privatekey || ''
+          document.getElementById('awg-address').value = profile.interfaceValues.address || ''
+          document.getElementById('awg-public-key').value = profile.peer.publickey || ''
+          document.getElementById('awg-allowed-ips').value = profile.peer.allowedips || ''
+          if (profile.interfaceValues.mtu) document.getElementById('awg-mtu').value = profile.interfaceValues.mtu
+        } catch {
+          return
+        }
       }
 
       function loadAwgSettings() {
@@ -667,7 +694,7 @@
       function generateAwgProfiles(allEndpoints) {
         awgError.textContent = ''
         try {
-          const profile = parseWireGuardConfig(awgSource.value)
+          const profile = readAwgProfile()
           const customEndpoint = document.getElementById('awg-custom-endpoint').value.trim()
           let endpoints
           if (customEndpoint) endpoints = [customEndpoint]
@@ -888,6 +915,7 @@
       document.getElementById('awg-refresh-ips').addEventListener('click', refreshAwgEndpoints)
       document.getElementById('awg-generate-one').addEventListener('click', () => generateAwgProfiles(false))
       document.getElementById('awg-generate-all').addEventListener('click', () => generateAwgProfiles(true))
+      awgSource.addEventListener('input', syncAwgFieldsFromSource)
       document.getElementById('awg-randomize').addEventListener('click', () => {
         const jmin = Math.floor(Math.random() * 300) + 1
         document.getElementById('awg-preset').value = 'custom'
@@ -901,6 +929,7 @@
         if (!file) return
         try {
           awgSource.value = await file.text()
+          syncAwgFieldsFromSource()
           awgError.textContent = ''
           awgIpStatus.textContent = `فایل ${file.name} فقط در مرورگر خوانده شد.`
         } catch {
